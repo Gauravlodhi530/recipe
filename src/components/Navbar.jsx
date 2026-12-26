@@ -1,117 +1,162 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Leaf, Bookmark } from "lucide-react";
+
+const navItems = [
+  { to: "/", label: "Home" },
+  { to: "/recipes", label: "Recipes" },
+  { to: "/categories", label: "Categories" },
+  { to: "/guides", label: "Cooking Guides" },
+  { to: "/about", label: "About" },
+];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 12);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const toggleMenu = () => setIsOpen(!isOpen);
+  const closeMenu = () => setIsOpen(false);
 
   const linkClass = ({ isActive }) =>
-    `relative pb-1 transition-all duration-300 hover:text-[#C4A44E] ${
+    `text-sm font-medium transition-colors px-1 py-1 border-b-2 ${
       isActive
-        ? "text-[#C4A44E] font-semibold after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-gradient-to-r after:from-[#C4A44E] after:to-[#785D32]"
-        : "text-[#E8D9C4]"
+        ? "text-[#2E7D32] border-[#2E7D32]"
+        : "text-[#374151] border-transparent hover:text-[#2E7D32]"
     }`;
 
   const mobileLinkClass = ({ isActive }) =>
-    `block py-2 px-3 rounded-lg transition-all duration-300 hover:bg-[#785D32]/20 hover:text-[#C4A44E] ${
+    `block py-2.5 px-3 rounded-lg text-sm font-medium transition-colors ${
       isActive
-        ? "text-[#C4A44E] font-semibold bg-[#785D32]/10"
-        : "text-[#E8D9C4]"
+        ? "bg-[#EDF5EC] text-[#1B5E20]"
+        : "text-[#374151] hover:bg-[#FAF8F3] hover:text-[#2E7D32]"
     }`;
 
   return (
-    <nav
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
+    <header
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-200 ${
         scrolled
-          ? "bg-[#050A30]/95 backdrop-blur-md shadow-[0_4px_30px_rgba(120,93,50,0.15)] border-b border-[#785D32]/20"
-          : "bg-gradient-to-b from-[#050A30] to-transparent"
+          ? "bg-white/95 backdrop-blur-md border-b border-[#E5E0D5] shadow-sm"
+          : "bg-[#FAF8F3]/95 backdrop-blur-sm border-b border-[#E5E0D5]/70"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        {/* Logo */}
-        <NavLink to="/" className="flex items-center gap-3 group">
-          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#C4A44E] to-[#785D32] flex items-center justify-center shadow-lg shadow-[#785D32]/30 group-hover:shadow-[#C4A44E]/40 transition-shadow duration-300">
-            <span className="text-[#050A30] font-bold text-lg" style={{ fontFamily: "'Playfair Display', serif" }}>F</span>
-          </div>
-          <h1
-            className="text-2xl font-bold tracking-wide bg-gradient-to-r from-[#C4A44E] via-[#E8D9C4] to-[#785D32] bg-clip-text text-transparent"
-            style={{ fontFamily: "'Playfair Display', serif" }}
-          >
-            Foodie
-          </h1>
-        </NavLink>
-
-        {/* Desktop Menu */}
-        <div className="hidden md:flex gap-8 items-center text-sm tracking-wider uppercase">
-          <NavLink to="/" className={linkClass}>Home</NavLink>
-          <NavLink to="/recipes" className={linkClass}>Recipes</NavLink>
-          <NavLink to="/about" className={linkClass}>About</NavLink>
-          <NavLink
-            to="/create-recipe"
-            className={({ isActive }) =>
-              `px-5 py-2.5 rounded-lg font-semibold text-sm tracking-wider uppercase transition-all duration-300 shadow-lg ${
-                isActive
-                  ? "bg-gradient-to-r from-[#C4A44E] to-[#785D32] text-[#050A30] shadow-[#C4A44E]/30"
-                  : "bg-gradient-to-r from-[#785D32] to-[#3E160C] text-[#E8D9C4] hover:from-[#C4A44E] hover:to-[#785D32] hover:text-[#050A30] hover:shadow-[#C4A44E]/30"
-              }`
-            }
-          >
-            Create Recipe
-          </NavLink>
-        </div>
-
-        {/* Mobile Hamburger Icon */}
-        <div className="md:hidden">
-          <button
-            onClick={toggleMenu}
-            className="text-[#C4A44E] hover:text-[#E8D9C4] transition-colors p-2"
-          >
-            {isOpen ? <X size={28} /> : <Menu size={28} />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Dropdown Menu */}
-      <div
-        className={`md:hidden overflow-hidden transition-all duration-500 ${
-          isOpen ? "max-h-80 opacity-100" : "max-h-0 opacity-0"
-        }`}
+      <nav
+        aria-label="Primary navigation"
+        className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4"
       >
-        <div className="px-6 pb-6 pt-2 bg-[#050A30]/95 backdrop-blur-md border-t border-[#785D32]/20 flex flex-col gap-2">
-          <NavLink to="/" className={mobileLinkClass} onClick={toggleMenu}>
-            Home
-          </NavLink>
-          <NavLink to="/recipes" className={mobileLinkClass} onClick={toggleMenu}>
-            Recipes
-          </NavLink>
-          <NavLink to="/about" className={mobileLinkClass} onClick={toggleMenu}>
-            About
-          </NavLink>
-          <NavLink
-            to="/create-recipe"
-            className={({ isActive }) =>
-              `block text-center mt-2 px-4 py-2.5 rounded-lg font-semibold transition-all duration-300 ${
-                isActive
-                  ? "bg-gradient-to-r from-[#C4A44E] to-[#785D32] text-[#050A30]"
-                  : "bg-gradient-to-r from-[#785D32] to-[#3E160C] text-[#E8D9C4] hover:from-[#C4A44E] hover:to-[#785D32]"
-              }`
-            }
-            onClick={toggleMenu}
-          >
-            Create Recipe
-          </NavLink>
+        {/* Brand */}
+        <Link
+          to="/"
+          onClick={closeMenu}
+          className="flex items-center gap-2.5 shrink-0"
+        >
+          <span className="w-9 h-9 rounded-full bg-[#2E7D32] text-white flex items-center justify-center shadow-sm">
+            <Leaf size={18} strokeWidth={2.2} aria-hidden="true" />
+          </span>
+          <span className="flex flex-col leading-none">
+            <span
+              className="text-xl font-bold text-[#1F2937] tracking-tight"
+              style={{ fontFamily: "var(--font-heading)" }}
+            >
+              Foodie
+            </span>
+            <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#2E7D32]">
+              Pure Veg Kitchen
+            </span>
+          </span>
+        </Link>
+
+        {/* Desktop Links */}
+        <div className="hidden lg:flex items-center gap-6">
+          {navItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === "/"}
+              className={linkClass}
+            >
+              {item.label}
+            </NavLink>
+          ))}
         </div>
-      </div>
-    </nav>
+
+        {/* Desktop Actions */}
+        <div className="hidden lg:flex items-center gap-3 shrink-0">
+          <Link
+            to="/my-recipes"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#374151] hover:text-[#2E7D32] px-2.5 py-2 rounded-lg hover:bg-[#EDF5EC] transition-colors"
+          >
+            <Bookmark size={16} aria-hidden="true" />
+            <span>Saved</span>
+          </Link>
+          <Link
+            to="/create-recipe"
+            className="inline-flex items-center px-4 py-2 rounded-lg bg-[#2E7D32] hover:bg-[#1B5E20] text-white text-sm font-semibold transition-colors shadow-sm"
+          >
+            Submit Recipe
+          </Link>
+        </div>
+
+        {/* Mobile Menu Button */}
+        <button
+          type="button"
+          onClick={() => setIsOpen((prev) => !prev)}
+          aria-expanded={isOpen}
+          aria-controls="mobile-nav-menu"
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          className="lg:hidden p-2 rounded-lg text-[#1F2937] hover:bg-[#EDF5EC] transition-colors"
+        >
+          {isOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </nav>
+
+      {/* Mobile Menu */}
+      {isOpen && (
+        <div
+          id="mobile-nav-menu"
+          className="lg:hidden bg-white border-t border-[#E5E0D5] px-4 py-4 shadow-lg"
+        >
+          <div className="flex flex-col gap-1">
+            {navItems.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === "/"}
+                className={mobileLinkClass}
+                onClick={closeMenu}
+              >
+                {item.label}
+              </NavLink>
+            ))}
+            <NavLink
+              to="/my-recipes"
+              className={mobileLinkClass}
+              onClick={closeMenu}
+            >
+              Saved &amp; My Recipes
+            </NavLink>
+            <NavLink
+              to="/contact"
+              className={mobileLinkClass}
+              onClick={closeMenu}
+            >
+              Contact
+            </NavLink>
+            <Link
+              to="/create-recipe"
+              onClick={closeMenu}
+              className="mt-2 text-center px-4 py-2.5 rounded-lg bg-[#2E7D32] hover:bg-[#1B5E20] text-white text-sm font-semibold transition-colors"
+            >
+              Submit Recipe
+            </Link>
+          </div>
+        </div>
+      )}
+    </header>
   );
 };
 

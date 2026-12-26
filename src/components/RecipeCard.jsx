@@ -1,51 +1,115 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Link } from "react-router-dom";
+import { Clock, ChefHat, Bookmark, BookmarkCheck } from "lucide-react";
+import { recipecontext } from "../Context/Recipescontext";
+import { FALLBACK_IMAGE } from "../utils/recipeImages";
 
-const RecipeCard = ({ recipe }) => {
-  const { id, chef, image, title, des, cat } = recipe;
+const difficultyStyles = {
+  Easy: "bg-[#EDF5EC] text-[#1B5E20]",
+  Medium: "bg-[#FFF4EC] text-[#C2410C]",
+  Hard: "bg-[#FEF2F2] text-[#991B1B]",
+};
+
+const RecipeCard = ({ recipe, detailPath }) => {
+  const ctx = useContext(recipecontext);
+  const slug = recipe.slug || recipe.id;
+  const targetUrl = detailPath || `/recipes/${slug}`;
+  const bookmarked = ctx?.isBookmarked ? ctx.isBookmarked(slug) : false;
+
+  const prep = recipe.prepTime ?? 15;
+  const cook = recipe.cookTime ?? 20;
+  const imgSrc = recipe.image || FALLBACK_IMAGE;
 
   return (
-    <Link
-      to={`/recipe/detail/${id}`}
-      className="group w-full sm:w-[300px] bg-[#0C1445]/60 rounded-xl overflow-hidden border border-[#785D32]/20 hover:border-[#C4A44E]/50 transition-all duration-500 hover:shadow-[0_8px_30px_rgba(120,93,50,0.2)] hover:-translate-y-1"
-    >
-      {/* Image with Hover Zoom */}
-      <div className="relative overflow-hidden h-48">
-        <img
-          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-          src={image}
-          alt={title}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#050A30]/60 to-transparent"></div>
+    <article className="group bg-white rounded-xl border border-[#E5E0D5] overflow-hidden flex flex-col transition-all duration-200 hover:shadow-md hover:border-[#2E7D32]/40">
+      <div className="relative aspect-[4/3] overflow-hidden bg-[#EDF5EC]">
+        <Link to={targetUrl} className="block w-full h-full">
+          <img
+            src={imgSrc}
+            alt={recipe.imageAlt || recipe.title}
+            loading="lazy"
+            width="400"
+            height="300"
+            onError={(e) => {
+              if (e.currentTarget.src !== FALLBACK_IMAGE) {
+                e.currentTarget.src = FALLBACK_IMAGE;
+              }
+            }}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          />
+        </Link>
+
         {/* Category Badge */}
-        <span className="absolute top-3 left-3 bg-gradient-to-r from-[#785D32] to-[#3E160C] text-[#E8D9C4] text-xs px-3 py-1 rounded-full shadow-lg border border-[#785D32]/30">
-          {recipe.cat}
+        <span className="absolute top-3 left-3 bg-white/95 text-[#1B5E20] text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-sm border border-[#E5E0D5]">
+          {recipe.category}
         </span>
+
+        {/* Bookmark button */}
+        {ctx?.toggleBookmark && recipe.source !== "user" && (
+          <button
+            type="button"
+            onClick={() => ctx.toggleBookmark(slug)}
+            aria-label={
+              bookmarked
+                ? `Remove ${recipe.title} from saved recipes`
+                : `Save ${recipe.title}`
+            }
+            className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/95 hover:bg-white text-[#1F2937] flex items-center justify-center shadow-sm border border-[#E5E0D5] transition-colors"
+          >
+            {bookmarked ? (
+              <BookmarkCheck size={16} className="text-[#2E7D32]" />
+            ) : (
+              <Bookmark size={16} className="text-[#4B5563]" />
+            )}
+          </button>
+        )}
       </div>
 
-      {/* Content */}
-      <div className="p-4">
-        <h1
-          className="text-lg font-bold text-[#E8D9C4] mb-1 line-clamp-1"
-          style={{ fontFamily: "'Playfair Display', serif" }}
-        >
-          {title}
-        </h1>
-        <small className="text-sm text-[#C4A44E] font-medium">{chef}</small>
+      <div className="p-4 flex flex-col flex-1">
+        <div className="flex items-center justify-between gap-2 mb-2">
+          <span
+            className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+              difficultyStyles[recipe.difficulty] || difficultyStyles.Easy
+            }`}
+          >
+            {recipe.difficulty || "Easy"}
+          </span>
+          {recipe.editorialStatus === "draft" && (
+            <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E]">
+              Draft
+            </span>
+          )}
+        </div>
 
-        <p className="mt-2 text-sm text-[#E8D9C4]/50 line-clamp-3">
-          {des.length > 90 ? des.slice(0, 90) + "..." : des}
+        <h3
+          className="text-lg font-bold text-[#1F2937] leading-snug mb-1.5 group-hover:text-[#2E7D32] transition-colors line-clamp-2"
+          style={{ fontFamily: "var(--font-heading)" }}
+        >
+          <Link to={targetUrl}>{recipe.title}</Link>
+        </h3>
+
+        <p className="text-sm text-[#4B5563] line-clamp-2 mb-4 flex-1">
+          {recipe.shortDescription || recipe.des}
         </p>
 
-        {/* Read More Link */}
-        <div className="mt-3">
-          <span className="text-[#C4A44E] text-sm font-semibold group-hover:text-[#E8D9C4] transition-colors duration-300 flex items-center gap-1">
-            Read More 
-            <span className="group-hover:translate-x-1 transition-transform duration-300">→</span>
+        <div className="pt-3 border-t border-[#F0ECE2] flex items-center justify-between text-xs text-[#6B7280]">
+          <span className="inline-flex items-center gap-1">
+            <Clock size={13} aria-hidden="true" className="text-[#E65100]" />
+            Prep {prep}m
           </span>
+          <span className="inline-flex items-center gap-1">
+            <ChefHat size={13} aria-hidden="true" className="text-[#2E7D32]" />
+            Cook {cook}m
+          </span>
+          <Link
+            to={targetUrl}
+            className="font-semibold text-[#2E7D32] hover:text-[#1B5E20] transition-colors"
+          >
+            View →
+          </Link>
         </div>
       </div>
-    </Link>
+    </article>
   );
 };
 

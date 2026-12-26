@@ -1,27 +1,21 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700;800&display=swap');
 
-/* ═══════════════════════════════════════════
-   Elegant Luxury Gold Black Color Palette
-   ═══════════════════════════════════════════ */
 :root {
-  --color-pale: #E8D9C4;
-  --color-gold: #785D32;
-  --color-gold-light: #A8893D;
-  --color-gold-glow: #C4A44E;
-  --color-rough: #3E160C;
-  --color-navy: #050A30;
-  --color-navy-light: #0C1445;
-  --color-navy-dark: #020618;
-  --color-cream: #F5EDE0;
-  --color-dark-surface: #0A0F2E;
-  --color-card-bg: rgba(12, 20, 69, 0.6);
-  --color-card-border: rgba(120, 93, 50, 0.3);
-  --font-heading: 'Playfair Display', Georgia, serif;
-  --font-body: 'Inter', system-ui, sans-serif;
+  --bg-ivory: #faf8f3;
+  --bg-surface: #ffffff;
+  --bg-soft-green: #edf5ec;
+  --bg-soft-orange: #fff4ec;
+  --brand-green: #2e7d32;
+  --brand-green-dark: #1b5e20;
+  --brand-orange: #e65100;
+  --text-charcoal: #1f2937;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --border-subtle: #e5e0d5;
+  --font-heading: "Lora", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
 }
 
-/* ═══════ Base Styles ═══════ */
 * {
   box-sizing: border-box;
 }
@@ -31,90 +25,73 @@ html {
 }
 
 body {
-  background-color: var(--color-navy-dark);
-  color: var(--color-pale);
+  background-color: var(--bg-ivory);
   font-family: var(--font-body);
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+
+a {
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--brand-green);
+  outline-offset: 2px;
+}
+
 ::selection {
-  background-color: var(--color-gold);
-  color: var(--color-cream);
+  background-color: #dcedc8;
+  color: #1b5e20;
 }
 
-body {
-  -webkit-user-select: none; /* Safari */
-  -moz-user-select: none;    /* Firefox */
-  -ms-user-select: none;     /* IE/Edge */
-  user-select: none;         /* Standard */
-}
-
-img {
-  -webkit-user-drag: none; /* Chrome/Safari */
-  user-drag: none;         /* Standard */
-  pointer-events: none;    /* (optional) completely blocks interaction */
-}
-
-/* ═══════ Custom Scrollbar ═══════ */
+/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-navy-dark);
+  background: var(--bg-ivory);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--color-gold), var(--color-rough));
+  background: #c5cbb8;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, var(--color-gold-light), var(--color-gold));
+  background: var(--brand-green);
 }
 
-/* ═══════ Headings ═══════ */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
-}
+/* Print-friendly recipe layout */
+@media print {
+  header,
+  footer,
+  nav,
+  .no-print,
+  aside[aria-label="Advertisement"] {
+    display: none !important;
+  }
 
-/* ═══════ Links ═══════ */
-a {
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 12pt;
+  }
 
-/* ═══════ Luxury Utility Classes ═══════ */
-@layer utilities {
-  .text-gold {
-    color: var(--color-gold-light);
+  main {
+    padding-top: 0 !important;
+    max-width: 100% !important;
   }
-  .text-pale {
-    color: var(--color-pale);
-  }
-  .bg-navy {
-    background-color: var(--color-navy);
-  }
-  .bg-navy-dark {
-    background-color: var(--color-navy-dark);
-  }
-  .border-gold {
-    border-color: var(--color-card-border);
-  }
-  .gold-gradient-text {
-    background: linear-gradient(135deg, var(--color-gold-glow), var(--color-gold), var(--color-pale));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .luxury-card {
-    background: var(--color-card-bg);
-    border: 1px solid var(--color-card-border);
-    backdrop-filter: blur(10px);
-  }
-  .gold-divider {
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+
+  img {
+    max-height: 280px !important;
+    object-fit: cover !important;
   }
 }

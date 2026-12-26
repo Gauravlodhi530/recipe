@@ -1,82 +1,97 @@
 import React from "react";
-import { FaFacebookF, FaInstagram, FaPinterest, FaXTwitter, FaYoutube } from "react-icons/fa6";
 import { Link } from "react-router-dom";
+import { Leaf } from "lucide-react";
+import { siteConfig } from "../data/siteConfig";
 
+const Footer = () => {
+  const year = new Date().getFullYear();
 
-const links = [
-  { label: "Privacy Policy", url: "/privacy-policy" },
-  { label: "Terms & Conditions", url: "/terms" },
-  { label: "Accessibility Statement", url: "/accessibility" },
-];
-
-
-const socialIcons = [
-  { icon: <FaFacebookF />, url: "#" },
-  { icon: <FaXTwitter />, url: "#" },
-  { icon: <FaInstagram />, url: "#" },
-  { icon: <FaPinterest />, url: "#" },
-  { icon: <FaYoutube />, url: "#" },
-];
-
-const Footer = () => (
-  <footer className="mt-16">
-    {/* Gold divider */}
-    <div className="h-px bg-gradient-to-r from-transparent via-[#785D32] to-transparent"></div>
-
-    <div className="bg-[#050A30] py-8 px-4 md:px-12">
-      {/* Top section */}
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 mb-6">
+  return (
+    <footer className="bg-[#1F2937] text-[#F3F4F6] mt-16 border-t border-[#374151]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         {/* Brand */}
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#C4A44E] to-[#785D32] flex items-center justify-center">
-            <span className="text-[#050A30] font-bold text-sm" style={{ fontFamily: "'Playfair Display', serif" }}>F</span>
-          </div>
-          <span
-            className="text-xl font-bold bg-gradient-to-r from-[#C4A44E] to-[#E8D9C4] bg-clip-text text-transparent"
-            style={{ fontFamily: "'Playfair Display', serif" }}
+        <div>
+          <Link to="/" className="inline-flex items-center gap-2.5 mb-3">
+            <span className="w-8 h-8 rounded-full bg-[#2E7D32] text-white flex items-center justify-center">
+              <Leaf size={16} aria-hidden="true" />
+            </span>
+            <span
+              className="text-xl font-bold text-white"
+              style={{ fontFamily: "var(--font-heading)" }}
+            >
+              {siteConfig.name}
+            </span>
+          </Link>
+          <p className="text-sm text-[#D1D5DB] leading-relaxed">
+            Practical vegetarian Indian recipes, clear kitchen guides, and
+            everyday meal ideas written in simple Indian English.
+          </p>
+        </div>
+
+        {/* Explore */}
+        <div>
+          <h3
+            className="text-sm font-semibold uppercase tracking-wider text-white mb-3"
+            style={{ fontFamily: "var(--font-body)" }}
           >
-            Foodie
-          </span>
+            Explore Recipes
+          </h3>
+          <ul className="space-y-2 text-sm text-[#D1D5DB]">
+            <li><Link to="/recipes" className="hover:text-[#81C784] transition-colors">All Published Recipes</Link></li>
+            <li><Link to="/categories" className="hover:text-[#81C784] transition-colors">Browse by Category</Link></li>
+            <li><Link to="/categories/breakfast" className="hover:text-[#81C784] transition-colors">Indian Breakfast</Link></li>
+            <li><Link to="/categories/quick-recipes" className="hover:text-[#81C784] transition-colors">Quick Under 30 Min</Link></li>
+            <li><Link to="/categories/desserts" className="hover:text-[#81C784] transition-colors">Traditional Sweets</Link></li>
+          </ul>
         </div>
 
-        {/* Links */}
-        <div className="flex flex-wrap items-center justify-center gap-6">
-          {links.map(link => (
-            <Link
-              key={link.label}
-              to={link.url}
-              className="text-[#E8D9C4]/70 text-sm tracking-wide hover:text-[#C4A44E] transition-colors duration-300"
-            >
-              {link.label}
-            </Link>
-          ))}
+        {/* Learn & Publisher */}
+        <div>
+          <h3
+            className="text-sm font-semibold uppercase tracking-wider text-white mb-3"
+            style={{ fontFamily: "var(--font-body)" }}
+          >
+            Learn &amp; About
+          </h3>
+          <ul className="space-y-2 text-sm text-[#D1D5DB]">
+            <li><Link to="/guides" className="hover:text-[#81C784] transition-colors">Cooking Guides</Link></li>
+            <li><Link to="/about" className="hover:text-[#81C784] transition-colors">About Us</Link></li>
+            <li><Link to="/author" className="hover:text-[#81C784] transition-colors">Editorial Team</Link></li>
+            <li><Link to="/editorial-policy" className="hover:text-[#81C784] transition-colors">Editorial Policy</Link></li>
+            <li><Link to="/contact" className="hover:text-[#81C784] transition-colors">Contact Us</Link></li>
+          </ul>
         </div>
 
-        {/* Social Icons */}
-        <div className="flex items-center gap-4">
-          {socialIcons.map((item, idx) => (
-            <Link
-              key={idx}
-              to={item.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-9 h-9 rounded-full border border-[#785D32]/40 flex items-center justify-center text-[#E8D9C4]/60 hover:bg-gradient-to-br hover:from-[#C4A44E] hover:to-[#785D32] hover:text-[#050A30] hover:border-transparent transition-all duration-300 text-sm"
-              aria-label="Social link"
-            >
-              {item.icon}
-            </Link>
-          ))}
+        {/* Policies */}
+        <div>
+          <h3
+            className="text-sm font-semibold uppercase tracking-wider text-white mb-3"
+            style={{ fontFamily: "var(--font-body)" }}
+          >
+            Policies &amp; Help
+          </h3>
+          <ul className="space-y-2 text-sm text-[#D1D5DB]">
+            <li><Link to="/privacy-policy" className="hover:text-[#81C784] transition-colors">Privacy Policy</Link></li>
+            <li><Link to="/terms" className="hover:text-[#81C784] transition-colors">Terms &amp; Conditions</Link></li>
+            <li><Link to="/disclaimer" className="hover:text-[#81C784] transition-colors">Disclaimer</Link></li>
+            <li><Link to="/cookie-policy" className="hover:text-[#81C784] transition-colors">Cookie Policy</Link></li>
+            <li><Link to="/accessibility" className="hover:text-[#81C784] transition-colors">Accessibility Statement</Link></li>
+            <li><Link to="/sitemap" className="hover:text-[#81C784] transition-colors">HTML Sitemap</Link></li>
+          </ul>
         </div>
       </div>
-    </div>
 
-    {/* Copyright */}
-    <div className="bg-[#020618] py-3 text-center border-t border-[#785D32]/15">
-      <span className="text-[#E8D9C4]/40 text-xs tracking-widest uppercase">
-        © 2025 Foodie. All rights reserved.
-      </span>
-    </div>
-  </footer>
-);
+      <div className="border-t border-[#374151] bg-[#111827]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#9CA3AF]">
+          <span>© {year} {siteConfig.name}. All rights reserved.</span>
+          <span className="flex items-center gap-4">
+            <Link to="/my-recipes" className="hover:text-white transition-colors">My Saved Recipes</Link>
+            <Link to="/editorial-drafts" className="hover:text-white transition-colors">Editorial Review Queue</Link>
+          </span>
+        </div>
+      </div>
+    </footer>
+  );
+};
 
 export default Footer;

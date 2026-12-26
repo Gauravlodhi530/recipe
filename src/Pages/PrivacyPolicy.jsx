@@ -1,37 +1,86 @@
-// pages/PrivacyPolicy.jsx
+import React from "react";
+import PageShell from "../components/PageShell";
+import { siteConfig } from "../data/siteConfig";
 
 export default function PrivacyPolicy() {
   return (
-    <section className="flex flex-col md:flex-row items-center max-w-6xl mx-auto px-6 py-16 min-h-[70vh]">
-      {/* Left Column */}
-      <div className="md:w-1/2 mb-8 md:mb-0">
-        <div className="flex items-center gap-3 mb-4">
-          <div className="h-px w-10 bg-gradient-to-r from-transparent to-[#C4A44E]"></div>
-          <span className="text-[#C4A44E] text-xs tracking-[0.3em] uppercase">Legal</span>
-        </div>
-        <h1
-          className="text-4xl font-bold mb-4 text-[#E8D9C4]"
-          style={{ fontFamily: "'Playfair Display', serif" }}
-        >
-          Privacy <span className="bg-gradient-to-r from-[#C4A44E] to-[#785D32] bg-clip-text text-transparent">Policy</span>
-        </h1>
-        <p className="text-[#E8D9C4]/60 mb-6 text-lg leading-relaxed">
-          We value your privacy. Learn how we handle and protect your personal
-          information in compliance with Google Ads policies.
+    <PageShell
+      eyebrow="Legal & Privacy"
+      title="Privacy Policy"
+      subtitle="Clear information about browser storage, cookies, advertising services and data handling on Foodie."
+      path="/privacy-policy"
+    >
+      <section>
+        <h2 className="text-xl font-bold text-[#1F2937] mb-2" style={{ fontFamily: "var(--font-heading)" }}>
+          1. Information We Store Locally
+        </h2>
+        <p>
+          Foodie does not require user accounts or login to read public recipes.
+          If you bookmark recipes or save personal recipe drafts using our{" "}
+          <em>Submit Recipe</em> form, that data is stored strictly inside your
+          own browser&apos;s <code>localStorage</code> under{" "}
+          <code>foodie_bookmarks</code> and <code>foodie_user_recipes</code>. It
+          is not uploaded to a central server.
         </p>
-        <button className="px-6 py-3 rounded-lg bg-gradient-to-r from-[#785D32] to-[#3E160C] text-[#E8D9C4] border border-[#785D32]/50 hover:from-[#C4A44E] hover:to-[#785D32] hover:text-[#050A30] hover:border-[#C4A44E] transition-all duration-500 font-semibold tracking-wide">
-          Learn More
-        </button>
-      </div>
+      </section>
 
-      {/* Right Column */}
-      <div className="md:w-1/2 flex justify-center">
-        <img
-          src={"image.png"}
-          alt="Privacy Illustration"
-          className="max-w-full h-auto rounded-2xl border border-[#785D32]/20"
-        />
-      </div>
-    </section>
+      <section>
+        <h2 className="text-xl font-bold text-[#1F2937] mb-2" style={{ fontFamily: "var(--font-heading)" }}>
+          2. Advertising &amp; Third-Party Cookies
+        </h2>
+        <p>
+          Foodie currently keeps advertising scripts disabled in this build
+          while site compliance updates are completed. If Google AdSense is
+          enabled later by the publisher on eligible recipe and cooking guide
+          pages, Google and its partners may use cookies to serve ads based on
+          prior visits to this website or other sites. You may opt out of
+          personalised advertising at{" "}
+          <a
+            href="https://adssettings.google.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#2E7D32] underline"
+          >
+            Google Ad Settings
+          </a>
+          .
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-xl font-bold text-[#1F2937] mb-2" style={{ fontFamily: "var(--font-heading)" }}>
+          3. Analytics &amp; Hosting Logs
+        </h2>
+        <p>
+          This website is hosted on Netlify. Like most web hosting providers,
+          standard server access logs (such as IP address, browser type,
+          referring page and request timestamp) may be processed briefly for
+          security and reliability.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-xl font-bold text-[#1F2937] mb-2" style={{ fontFamily: "var(--font-heading)" }}>
+          4. Contact Form Submissions
+        </h2>
+        <p>
+          Any details entered on our Contact page are validated in your browser.
+          Once a verified form provider is linked by the site owner, messages
+          will be used solely to respond to your enquiry.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-xl font-bold text-[#1F2937] mb-2" style={{ fontFamily: "var(--font-heading)" }}>
+          5. Publisher Contact
+        </h2>
+        <p>
+          Publisher: <strong>{siteConfig.owner.publisherName}</strong>.{" "}
+          {siteConfig.owner.contactEmail
+            ? `Email: ${siteConfig.owner.contactEmail}`
+            : "[Owner Action Required: Insert verified privacy contact email before enabling advertising.]"}
+        </p>
+      </section>
+    </PageShell>
   );
 }

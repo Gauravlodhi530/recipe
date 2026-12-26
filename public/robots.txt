@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /create-recipe
+Disallow: /my-recipes
+Disallow: /editorial-drafts
+Disallow: /recipe/detail/
+
+Sitemap: https://foodie-recipe-website.netlify.app/sitemap.xml

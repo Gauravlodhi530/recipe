@@ -17,6 +17,23 @@ export const IMAGES = {
   mushroomPasta: "https://ik.imagekit.io/gauravkumar007/recipe-image/premium_photo-1694850980331-fd0dd7f6617b.avif?updatedAt=1757928299870",
   avocadoToast: "https://ik.imagekit.io/gauravkumar007/recipe-image/photo-1752095809157-9dd2e2dfae8b.avif?updatedAt=1757928391774",
   aboutBoard: "/about recipe.png",
+  // Verified Unsplash / Pexels / Wikimedia images (HTTP 200 checked)
+  paneerButterMasala: "https://images.pexels.com/photos/9609838/pexels-photo-9609838.jpeg?auto=compress&cs=tinysrgb&w=900",
+  dalMakhani: "https://images.unsplash.com/photo-1789983665266-f1a6ea13b311?auto=format&fit=crop&w=900&q=80",
+  rajmaChawal: "https://images.unsplash.com/photo-1623690856012-85292929be28?auto=format&fit=crop&w=900&q=80",
+  alooParatha: "https://images.pexels.com/photos/40262799/pexels-photo-40262799.jpeg?auto=compress&cs=tinysrgb&w=900",
+  kadaiPaneer: "https://images.pexels.com/photos/29684990/pexels-photo-29684990/free-photo-of-spicy-indian-curry-in-traditional-kadai.jpeg?auto=compress&cs=tinysrgb&w=900",
+  palakPaneer: "https://images.unsplash.com/photo-1589647363585-f4a7d3877b10?auto=format&fit=crop&w=900&q=80",
+  idli: "https://images.unsplash.com/photo-1741376509047-66dae5df90f9?auto=format&fit=crop&w=900&q=80",
+  upma: "https://images.unsplash.com/photo-1708793873401-e8c6c153b76a?auto=format&fit=crop&w=900&q=80",
+  pavBhaji: "https://images.pexels.com/photos/7625089/pexels-photo-7625089.jpeg?auto=compress&cs=tinysrgb&w=900",
+  samosa: "https://images.unsplash.com/photo-1732519970445-8f2d6998961f?auto=format&fit=crop&w=900&q=80",
+  dhokla: "https://images.unsplash.com/photo-1714799263291-272975db795a?auto=format&fit=crop&w=900&q=80",
+  gulabJamun: "https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=crop&w=900&q=80",
+  rasgulla: "https://images.unsplash.com/photo-1714799263412-2e0c1f875959?auto=format&fit=crop&w=900&q=80",
+  kheer: "https://images.unsplash.com/photo-1590055619273-44b5b6ce52e8?auto=format&fit=crop&w=900&q=80",
+  indianCurryAlt: "https://images.unsplash.com/photo-1708793873401-e8c6c153b76a?auto=format&fit=crop&w=900&q=80",
+  parathaAlt: "https://images.pexels.com/photos/39833402/pexels-photo-39833402.jpeg?auto=compress&cs=tinysrgb&w=900",
 };
 
 export const FALLBACK_IMAGE =
