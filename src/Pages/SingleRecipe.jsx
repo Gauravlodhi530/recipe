@@ -51,32 +51,69 @@ const SingleRecipe = () => {
   };
 
   return recipe ? (
-    <div className="w-full max-w-7xl mx-auto my-10 grid md:grid-cols-2 gap-8 p-6  shadow-xl rounded-2xl">
+    <div className="w-full max-w-7xl mx-auto my-10 grid md:grid-cols-2 gap-8 p-6 bg-[#020618] min-h-screen">
       {/* Left section - Recipe Preview */}
       <div className="flex flex-col">
-        <h1 className="text-4xl font-bold text-gray-900 tracking-tight">
+        <div className="flex items-center gap-3 mb-4">
+          <div className="h-px w-12 bg-gradient-to-r from-transparent to-[#C4A44E]"></div>
+          <span className="text-[#C4A44E] text-xs tracking-[0.3em] uppercase">Recipe Detail</span>
+        </div>
+
+        <h1
+          className="text-4xl font-bold text-[#E8D9C4] tracking-tight"
+          style={{ fontFamily: "'Playfair Display', serif" }}
+        >
           {recipe?.title}
         </h1>
-        <p className="mt-2 text-gray-500 text-sm">Chef: <span className="text-red-500 font-medium">{recipe?.chef}</span></p>
-        <img
-          className="w-full h-80 object-cover rounded-xl shadow-md mt-5 transition-transform"
-          src={recipe.image}
-          alt={recipe?.title}
-        />
-        <h4 className="text-gray-900 mt-4 text-2xl">Description</h4>
-        <p className=" text-gray-600 leading-relaxed">{recipe?.des}</p>
-        <h4 className="text-gray-900 mt-4 text-2xl">Ingredients</h4>
-        <p className=" text-gray-600 leading-relaxed">{recipe?.ing}</p>
-        <h4 className="text-gray-900 mt-4 text-2xl">Instructions</h4>
-        <p className=" text-gray-600 leading-relaxed">{recipe?.ins}</p>
+        <p className="mt-2 text-[#E8D9C4]/50 text-sm">
+          Chef: <span className="text-[#C4A44E] font-medium">{recipe?.chef}</span>
+        </p>
+
+        <div className="relative mt-5 rounded-xl overflow-hidden">
+          <img
+            className="w-full h-80 object-cover"
+            src={recipe.image}
+            alt={recipe?.title}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050A30]/40 to-transparent"></div>
+        </div>
+
+        <h4
+          className="text-[#C4A44E] mt-6 text-xl font-semibold"
+          style={{ fontFamily: "'Playfair Display', serif" }}
+        >
+          Description
+        </h4>
+        <p className="text-[#E8D9C4]/60 leading-relaxed mt-1">{recipe?.des}</p>
+
+        <h4
+          className="text-[#C4A44E] mt-5 text-xl font-semibold"
+          style={{ fontFamily: "'Playfair Display', serif" }}
+        >
+          Ingredients
+        </h4>
+        <p className="text-[#E8D9C4]/60 leading-relaxed mt-1">{recipe?.ing}</p>
+
+        <h4
+          className="text-[#C4A44E] mt-5 text-xl font-semibold"
+          style={{ fontFamily: "'Playfair Display', serif" }}
+        >
+          Instructions
+        </h4>
+        <p className="text-[#E8D9C4]/60 leading-relaxed mt-1">{recipe?.ins}</p>
       </div>
 
       {/* Right section - Edit Form */}
       <form
-        className="bg-gray-200 text-gray-800 p-6 rounded-xl shadow-inner space-y-4"
+        className="bg-[#0C1445]/60 text-[#E8D9C4] p-6 rounded-2xl border border-[#785D32]/20 space-y-4 backdrop-blur-sm h-fit sticky top-24"
         onSubmit={handleSubmit(UpdateHandler)}
       >
-        <h2 className="text-2xl font-semibold text-gray-800 mb-4">Edit Recipe</h2>
+        <h2
+          className="text-2xl font-semibold text-[#C4A44E] mb-4"
+          style={{ fontFamily: "'Playfair Display', serif" }}
+        >
+          Edit Recipe
+        </h2>
 
         {[
           { name: "image", placeholder: "Enter image URL", type: "url" },
@@ -88,7 +125,7 @@ const SingleRecipe = () => {
               {...register(field.name)}
               type={field.type}
               placeholder={field.placeholder}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:border-blue-500 focus:ring focus:ring-blue-200 transition"
+              className="w-full px-4 py-2.5 border border-[#785D32]/30 rounded-lg bg-[#050A30]/80 text-[#E8D9C4] placeholder-[#E8D9C4]/30 focus:outline-none focus:ring-2 focus:ring-[#C4A44E]/50 focus:border-[#C4A44E] transition-all duration-300"
             />
           </div>
         ))}
@@ -97,26 +134,26 @@ const SingleRecipe = () => {
           {...register("des")}
           placeholder="Enter description"
           rows="3"
-          className="w-full px-4 py-2 border text-gray-800 border-gray-300 rounded-lg focus:border-blue-500 focus:ring focus:ring-blue-200 transition"
+          className="w-full px-4 py-2.5 border border-[#785D32]/30 rounded-lg bg-[#050A30]/80 text-[#E8D9C4] placeholder-[#E8D9C4]/30 focus:outline-none focus:ring-2 focus:ring-[#C4A44E]/50 focus:border-[#C4A44E] transition-all duration-300"
         />
 
         <textarea
           {...register("ing")}
           placeholder="Ingredients (comma separated)"
           rows="2"
-          className="w-full px-4 py-2 border text-gray-800 border-gray-300 rounded-lg focus:border-blue-500 focus:ring focus:ring-blue-200 transition"
+          className="w-full px-4 py-2.5 border border-[#785D32]/30 rounded-lg bg-[#050A30]/80 text-[#E8D9C4] placeholder-[#E8D9C4]/30 focus:outline-none focus:ring-2 focus:ring-[#C4A44E]/50 focus:border-[#C4A44E] transition-all duration-300"
         />
 
         <textarea
           {...register("ins")}
           placeholder="Instructions (comma separated)"
           rows="3"
-          className="w-full px-4 py-2 border text-gray-800 border-gray-300 rounded-lg focus:border-blue-500 focus:ring focus:ring-blue-200 transition"
+          className="w-full px-4 py-2.5 border border-[#785D32]/30 rounded-lg bg-[#050A30]/80 text-[#E8D9C4] placeholder-[#E8D9C4]/30 focus:outline-none focus:ring-2 focus:ring-[#C4A44E]/50 focus:border-[#C4A44E] transition-all duration-300"
         />
 
         <select
           {...register("cat")}
-          className="w-full px-4 py-2 border text-gray-800 border-gray-300 rounded-lg focus:border-blue-500 focus:ring focus:ring-blue-200 transition"
+          className="w-full px-4 py-2.5 border border-[#785D32]/30 rounded-lg bg-[#050A30]/80 text-[#E8D9C4] focus:outline-none focus:ring-2 focus:ring-[#C4A44E]/50 focus:border-[#C4A44E] transition-all duration-300"
         >
           <option value="#">Select Category</option>
           <option value="breakfast">Breakfast</option>
@@ -128,14 +165,14 @@ const SingleRecipe = () => {
         <div className="flex gap-4 pt-2">
           <button
             type="submit"
-            className="flex-1 px-5 py-2 bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 text-white font-medium rounded-lg shadow-lg transition"
+            className="flex-1 px-5 py-2.5 bg-gradient-to-r from-[#785D32] to-[#C4A44E] hover:from-[#C4A44E] hover:to-[#785D32] text-[#050A30] font-semibold rounded-lg shadow-lg transition-all duration-500 hover:shadow-[0_0_20px_rgba(196,164,78,0.3)]"
           >
             Update Recipe
           </button>
           <button
             type="button"
             onClick={DeleteHandler}
-            className="flex-1 px-5 py-2 bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600 text-white font-medium rounded-lg shadow-lg transition"
+            className="flex-1 px-5 py-2.5 bg-gradient-to-r from-[#3E160C] to-[#6B2015] hover:from-[#6B2015] hover:to-[#3E160C] text-[#E8D9C4] font-semibold rounded-lg shadow-lg transition-all duration-500 border border-[#3E160C]/50 hover:border-[#E8D9C4]/20"
           >
             Delete Recipe
           </button>
@@ -143,7 +180,9 @@ const SingleRecipe = () => {
       </form>
     </div>
   ) : (
-    <p className="text-center py-10 text-gray-500">Loading recipe...</p>
+    <div className="flex items-center justify-center h-[60vh] bg-[#020618]">
+      <p className="text-center text-[#E8D9C4]/50">Loading recipe...</p>
+    </div>
   );
 };
 

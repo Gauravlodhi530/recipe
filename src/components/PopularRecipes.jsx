@@ -1,12 +1,9 @@
-import { useContext, useEffect } from "react";
+import { useContext } from "react";
 import { recipecontext } from "../Context/Recipescontext";
 
 const PopularRecipes = ({ recipe }) => {
   const { data } = useContext(recipecontext);
 
-  // const popularRecipes = data.filter((r) => r.category === "breakfast");
-
-  // Temporary dummy recipes data
   const recipes = [
     {
       id: 1,
@@ -35,28 +32,44 @@ const PopularRecipes = ({ recipe }) => {
   ];
 
   return (
-    <div>
+    <div className="bg-[#020618]">
       {/* Recipes Grid */}
-      <section className="py-12 px-6 md:px-12">
-        <h2 className="text-3xl font-bold text-gray-800 mb-8">
-          Popular Recipes
+      <section className="py-16 px-6 md:px-12 max-w-7xl mx-auto">
+        {/* Section header */}
+        <div className="flex items-center gap-4 mb-3">
+          <div className="h-px flex-1 bg-gradient-to-r from-[#785D32]/50 to-transparent"></div>
+          <span className="text-[#C4A44E] text-xs tracking-[0.3em] uppercase">Curated Collection</span>
+          <div className="h-px flex-1 bg-gradient-to-l from-[#785D32]/50 to-transparent"></div>
+        </div>
+        <h2
+          className="text-3xl md:text-4xl font-bold text-[#E8D9C4] mb-10 text-center"
+          style={{ fontFamily: "'Playfair Display', serif" }}
+        >
+          Popular <span className="bg-gradient-to-r from-[#C4A44E] to-[#785D32] bg-clip-text text-transparent">Recipes</span>
         </h2>
+
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           {recipes.map((recipe) => (
             <div
               key={recipe.id}
-              className="bg-white rounded-lg overflow-hidden shadow-lg shadow-gray-900/50"
+              className="group bg-[#0C1445]/60 rounded-xl overflow-hidden border border-[#785D32]/20 hover:border-[#C4A44E]/50 transition-all duration-500 hover:shadow-[0_8px_30px_rgba(120,93,50,0.2)] hover:-translate-y-1"
             >
-              <img
-                src={recipe.img}
-                alt={recipe.title}
-                className="w-full h-48 object-cover"
-              />
-              <div className="p-3">
-                <h3 className="text-[1.50rem] font-semibold text-gray-700">
+              <div className="relative overflow-hidden h-48">
+                <img
+                  src={recipe.img}
+                  alt={recipe.title}
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#050A30] via-transparent to-transparent opacity-60"></div>
+              </div>
+              <div className="p-4">
+                <h3
+                  className="text-lg font-semibold text-[#E8D9C4] mb-1 line-clamp-1"
+                  style={{ fontFamily: "'Playfair Display', serif" }}
+                >
                   {recipe.title}
                 </h3>
-                <p className="text-gray-600">{recipe.des}</p>
+                <p className="text-[#E8D9C4]/50 text-sm">{recipe.des}</p>
               </div>
             </div>
           ))}

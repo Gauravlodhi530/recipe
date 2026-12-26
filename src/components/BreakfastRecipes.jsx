@@ -25,27 +25,42 @@ const breakfastRecipes = [
 ];
 
 const BreakfastRecipes = ({ data = breakfastRecipes }) => (
-  <section className="py-12 px-4 md:px-12">
-    <h2 className="text-2xl md:text-4xl font-bold mb-8 text-gray-800">
-      Breakfast Recipes
+  <section className="py-16 px-4 md:px-12 max-w-7xl mx-auto">
+    {/* Section header */}
+    <div className="flex items-center gap-4 mb-3">
+      <div className="h-px flex-1 bg-gradient-to-r from-[#785D32]/50 to-transparent"></div>
+      <span className="text-[#C4A44E] text-xs tracking-[0.3em] uppercase">Morning Delights</span>
+      <div className="h-px flex-1 bg-gradient-to-l from-[#785D32]/50 to-transparent"></div>
+    </div>
+    <h2
+      className="text-2xl md:text-4xl font-bold mb-4 text-[#E8D9C4] text-center"
+      style={{ fontFamily: "'Playfair Display', serif" }}
+    >
+      Breakfast <span className="bg-gradient-to-r from-[#C4A44E] to-[#785D32] bg-clip-text text-transparent">Recipes</span>
     </h2>
-    <p className="text-gray-700 mb-10 max-w-6xl text-2xl">
-       Explore comforting and wholesome Indian breakfast recipes, from poha and upma to parathas and idli. These traditional recipes are flavorful, satisfying, and often quick to make; perfect for busy mornings or relaxed weekend brunches.
-      </p>
+    <p className="text-[#E8D9C4]/50 mb-12 max-w-5xl mx-auto text-lg text-center leading-relaxed">
+      Explore comforting and wholesome Indian breakfast recipes, from poha and upma to parathas and idli. 
+      Perfect for busy mornings or relaxed weekend brunches.
+    </p>
+
     <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
       {data.map(recipe => (
         <div
           key={recipe.id}
-          className="bg-white rounded shadow p-2 flex flex-col items-center"
+          className="group bg-[#0C1445]/40 rounded-xl border border-[#785D32]/15 p-2 flex flex-col items-center hover:border-[#C4A44E]/40 transition-all duration-500 hover:shadow-[0_8px_30px_rgba(120,93,50,0.15)] hover:-translate-y-1"
         >
-          <div className="w-full h-40 overflow-hidden rounded">
+          <div className="w-full h-40 overflow-hidden rounded-lg relative">
             <img
               src={recipe.image}
               alt={recipe.title}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
             />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#050A30]/50 to-transparent"></div>
           </div>
-          <div className="bg-white px-2 py-2 mt-2 font-semibold text-center text-black">
+          <div
+            className="px-2 py-3 font-semibold text-center text-[#E8D9C4] text-sm"
+            style={{ fontFamily: "'Playfair Display', serif" }}
+          >
             {recipe.title}
           </div>
         </div>
